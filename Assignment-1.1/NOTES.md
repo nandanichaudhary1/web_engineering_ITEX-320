@@ -39,4 +39,3 @@ The event loop manages synchronous code and asynchronous callbacks.
 
 **3. Why do microtasks execute before `setTimeout(..., 0)`?**
 
-After synchronous code
