@@ -11,14 +11,6 @@ import Login from './pages/Login.jsx';
 import Profile from './pages/Profile.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-import { users } from './data/users.js';
-
-async function userDetailLoader({ params }) {
-  const user = users.find((user) => user.id === Number(params.id));
-
-  return user || null;
-}
-
 export const router = createBrowserRouter([
   {
     path: '/',
@@ -34,8 +26,7 @@ export const router = createBrowserRouter([
       },
       {
         path: 'users/:id',
-        element: <UserDetail />,
-        loader: userDetailLoader
+        element: <UserDetail />
       },
       {
         path: 'login',
