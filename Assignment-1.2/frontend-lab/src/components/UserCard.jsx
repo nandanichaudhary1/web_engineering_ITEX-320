@@ -1,10 +1,12 @@
 
+import { Card } from './ui/Card.jsx';
+
 export default function UserCard({ user }) {
   return (
-    <div className="user-card">
-      <h3>{user.name}</h3>
-      <p>{user.email}</p>
-      <p>{user.role}</p>
-    </div>
+    <Card>
+      <h3 className="text-lg font-semibold text-fg">{user.name}</h3>
+      <p className="text-sm text-muted">{user.email}</p>
+      <p className="mt-2 text-sm text-primary">{user.role}</p>
+    </Card>
   );
 }
