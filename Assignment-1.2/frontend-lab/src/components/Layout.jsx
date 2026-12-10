@@ -23,29 +23,50 @@ export default function Layout() {
 
   return (
     <>
-      <header>
-        <nav>
-          <NavLink to="/">Home</NavLink>{' '}
-          <NavLink to="/users">Users</NavLink>{' '}
+      <header className="border-b border-line bg-surface">
+        <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 p-4">
+          <NavLink to="/" className="mr-auto text-lg font-semibold text-fg">
+            frontend-lab
+          </NavLink>
+
+          <NavLink to="/users" className="text-muted hover:text-fg">
+            Users
+          </NavLink>
 
           {user ? (
             <>
-              <NavLink to="/profile">Profile</NavLink>{' '}
-              <button onClick={logout}>Logout ({user.name})</button>
+              <NavLink to="/profile" className="text-muted hover:text-fg">
+                Profile
+              </NavLink>
+
+              <button
+                onClick={logout}
+                className="rounded-card border border-line px-3 py-2 text-fg"
+              >
+                Logout ({user.name})
+              </button>
             </>
           ) : (
-            <NavLink to="/login">Login</NavLink>
+            <NavLink to="/login" className="text-muted hover:text-fg">
+              Login
+            </NavLink>
           )}
 
-          <button onClick={toggle} aria-label="Toggle theme">
+          <button
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="rounded-card border border-line px-3 py-2"
+          >
             {theme === 'dark' ? '☀️' : '🌙'}
           </button>
         </nav>
       </header>
 
-      <main>
+      <main className="mx-auto max-w-6xl p-4 md:p-8">
         <Outlet />
-        <p>Viewport width: {width}px</p>
+        <p className="mt-6 text-sm text-muted">
+          Viewport width: {width}px
+        </p>
       </main>
     </>
   );

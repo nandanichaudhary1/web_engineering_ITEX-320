@@ -4,9 +4,17 @@ import { createContext, useContext, useEffect, useState } from 'react';
 const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem('theme') ?? 'light'
-  );
+  const [theme, setTheme] = useState(() => {
+  const savedTheme = localStorage.getItem('theme');
+
+  if (savedTheme) {
+    return savedTheme;
+  }
+
+  return window.matchMedia('(prefers-color-scheme: dark)').matches
+    ? 'dark'
+    : 'light';
+});
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
