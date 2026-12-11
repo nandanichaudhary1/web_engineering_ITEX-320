@@ -1,12 +1,19 @@
-
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useUsers, useCreateUser } from '../hooks/useUsers.js';
 import UserCard from '../components/UserCard.jsx';
 import { useUiStore } from '../store/ui.js';
 
 export default function Users() {
-  const { data: users, isPending, isError, error, refetch, isFetching } = useUsers();
+  const {
+    data: users,
+    isPending,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useUsers();
+
   const createUser = useCreateUser();
 
   const search = useUiStore((state) => state.search);
@@ -32,7 +39,21 @@ export default function Users() {
   }
 
   if (isPending) {
-    return <p role="status">Loading users...</p>;
+    return (
+      <section className="min-h-[500px] space-y-6" aria-busy="true">
+        <h1 className="text-3xl font-bold text-fg">Users</h1>
+        <p role="status" className="text-muted">Loading users...</p>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {[1, 2, 3, 4, 5, 6].map((item) => (
+            <div
+              key={item}
+              className="h-32 animate-pulse rounded-card border border-line bg-surface"
+            />
+          ))}
+        </div>
+      </section>
+    );
   }
 
   if (isError) {
@@ -52,7 +73,10 @@ export default function Users() {
     <section className="space-y-6">
       <h1 className="text-3xl font-bold text-fg">Users</h1>
 
-      <form onSubmit={handleSubmit} className="space-y-3 rounded-card border border-line bg-surface p-4">
+      <form
+        onSubmit={handleSubmit}
+        className="space-y-3 rounded-card border border-line bg-surface p-4"
+      >
         <h2 className="text-xl font-semibold text-fg">Add User</h2>
 
         <input
@@ -116,13 +140,17 @@ export default function Users() {
         </button>
       </div>
 
-      {isFetching && <p className="text-sm text-muted">Refreshing...</p>}
+      {isFetching && (
+        <p className="text-sm text-muted">Refreshing...</p>
+      )}
 
-      <div className={
-        view === 'grid'
-          ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
-          : 'flex flex-col gap-4'
-      }>
+      <div
+        className={
+          view === 'grid'
+            ? 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'
+            : 'flex flex-col gap-4'
+        }
+      >
         {filteredUsers.map((user) => (
           <div key={user.id} className="space-y-3">
             <UserCard user={user} />

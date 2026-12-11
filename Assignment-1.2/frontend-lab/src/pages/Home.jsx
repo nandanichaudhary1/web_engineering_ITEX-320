@@ -1,5 +1,4 @@
-
-import { Link } from 'react-router-dom';
+﻿import { Link } from 'react-router-dom';
 import { Card } from '../components/ui/Card.jsx';
 import { Button } from '../components/ui/Button.jsx';
 
@@ -20,6 +19,21 @@ export default function Home() {
           <Link to="/users">View Users</Link>
         </Button>
       </div>
+
+      <img
+        src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=75&fm=webp"
+        srcSet="
+          https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=480&q=75&fm=webp 480w,
+          https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=75&fm=webp 800w,
+          https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=75&fm=webp 1200w
+        "
+        sizes="(min-width: 64rem) 1024px, 100vw"
+        width="1200"
+        height="800"
+        fetchPriority="high"
+        alt="Developer workspace with laptop"
+        className="w-full rounded-card"
+      />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Card>
