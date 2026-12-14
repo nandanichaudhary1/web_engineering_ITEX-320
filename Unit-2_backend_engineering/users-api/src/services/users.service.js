@@ -3,7 +3,11 @@ import { hashPassword } from "../utils/password.js";
 import { conflict, notFound } from "../utils/http-error.js";
 import { validate } from "../validators/validate.js";
 import { userSchema } from "../validators/user.schema.js";
-import { parsePagination, parseSort, pageLinks } from "../utils/query.js";
+import {
+  parsePagination,
+  parseSort,
+  pageLinks,
+} from "../utils/query.js";
 
 const PUBLIC_FIELDS = [
   "id",
@@ -27,8 +31,12 @@ function toPublicUser(user) {
 }
 
 export class UsersService {
-  constructor() {
-    this.usersRepository = new UsersRepository();
+  constructor(
+    usersRepository = new UsersRepository(),
+    options = {}
+  ) {
+    this.usersRepository = usersRepository;
+    this.hashPassword = options.hash ?? hashPassword;
   }
 
   async create(data) {
@@ -42,7 +50,9 @@ export class UsersService {
       throw conflict("A user with this email already exists.");
     }
 
-    cleanedData.passwordHash = await hashPassword(cleanedData.password);
+    cleanedData.passwordHash = await this.hashPassword(
+      cleanedData.password
+    );
     delete cleanedData.password;
 
     const user = await this.usersRepository.create({
@@ -64,11 +74,17 @@ export class UsersService {
     const users = await this.usersRepository.findAll();
 
     const sortedUsers = users.sort((a, b) => {
-      const comparison = String(a[sortBy]).localeCompare(String(b[sortBy]));
+      const comparison = String(a[sortBy]).localeCompare(
+        String(b[sortBy])
+      );
+
       return sortOrder === "asc" ? comparison : -comparison;
     });
 
-    const paginatedUsers = sortedUsers.slice(offset, offset + limit);
+    const paginatedUsers = sortedUsers.slice(
+      offset,
+      offset + limit
+    );
 
     return {
       data: paginatedUsers.map(toPublicUser),
@@ -87,7 +103,9 @@ export class UsersService {
   }
 
   async update(id, data) {
-    const cleanedData = validate(data, userSchema, { partial: true });
+    const cleanedData = validate(data, userSchema, {
+      partial: true,
+    });
 
     if (cleanedData.email) {
       const existingUser = await this.usersRepository.findByEmail(
@@ -100,11 +118,16 @@ export class UsersService {
     }
 
     if (cleanedData.password) {
-      cleanedData.passwordHash = await hashPassword(cleanedData.password);
+      cleanedData.passwordHash = await this.hashPassword(
+        cleanedData.password
+      );
       delete cleanedData.password;
     }
 
-    const user = await this.usersRepository.update(id, cleanedData);
+    const user = await this.usersRepository.update(
+      id,
+      cleanedData
+    );
 
     if (!user) {
       throw notFound("User not found.");
