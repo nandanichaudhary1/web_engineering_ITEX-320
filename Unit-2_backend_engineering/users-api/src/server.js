@@ -1,5 +1,9 @@
-import app from "./app.js";
+import { createApp } from "./app.js";
+import { createContainer } from "./container.js";
 import { config } from "./config/env.js";
+
+const container = createContainer();
+const app = createApp(container);
 
 const server = app.listen(config.port, config.host, () => {
   console.log(

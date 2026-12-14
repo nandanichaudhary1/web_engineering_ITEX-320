@@ -1,8 +1,6 @@
-import { UsersService } from "../services/users.service.js";
-
 export class UsersController {
-  constructor() {
-    this.usersService = new UsersService();
+  constructor(usersService) {
+    this.usersService = usersService;
   }
 
   create = async (req, res) => {
